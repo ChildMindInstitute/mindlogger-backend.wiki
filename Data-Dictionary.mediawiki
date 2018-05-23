@@ -168,6 +168,24 @@ Mindlogger activities
 |-
 |}
 
+===== rows =====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|text
+|option to present to user
+|varchar
+|primary
+|
+|-
+|value
+|value to save for scoring
+|any
+|primary
+|
+|-
+|}
+
 == answers ==
 
 Mindlogger activity responses
