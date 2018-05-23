@@ -248,6 +248,215 @@ Mindlogger activity responses
 |
 |}
 
+=== act_data ===
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|frequency
+|how often an activity is to be performed
+|varchar
+|
+|&lt;"1d", "1", "8h", "12h", [weekly], [monthly], []&gt;
+|-
+|timer
+|maximum time a task is allowed to take (0=unlimited)
+|int
+|
+|
+|-
+|audio_path
+|local path to audio instruction or stimulus
+|path
+|
+|
+|-
+|audio_url
+|web path to audio instruction or stimulus
+|url
+|
+|
+|-
+|image_url
+|web path to image
+|url
+|
+|
+|-
+|instruction
+|text instruction
+|varchar
+|
+|
+|-
+|mode
+|one item at a time (basic) or two-dimensional matrix (table)
+|varchar
+|
+|&lt;"basic", "table"&gt;
+|-
+|accordion
+|present items in an accordion format?
+|boolean
+|
+|
+|-
+|questions
+|items in activity
+|array of objects
+|
+|
+|-
+|images
+|?
+|array of ?
+|
+|
+|-
+|title
+|stimulus prompt text (eg, question text)
+|varchar
+|
+|
+|-
+|}
+
+
+==== questions ====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|title
+|stimulus prompt text (eg, question text)
+|varchar
+|
+|
+|-
+|type
+|response type
+|varchar
+|
+|&lt;"single_sel", "image_sel", "multi_sel", "text", [audio]&gt;
+|-
+|rows
+|options for multiple or single selection questions
+|array of objects
+|
+|
+|-
+|variable_name
+|item identifier for reference and scoring
+|varchar
+|primary
+|
+|-
+|}
+
+===== rows =====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|text
+|option to present to user
+|varchar
+|primary
+|
+|-
+|value
+|value to save for scoring
+|any
+|primary
+|
+|-
+|}
+
+=== answer_data ===
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|duration
+|duration of answer (in seconds?)
+|float
+|
+|
+|-
+|output_url
+|path to audio response
+|url
+|
+|
+|-
+|lines
+|line segments for user drawings
+|array of objects
+|
+|
+|-
+|start_time
+|when the participant finished (started?) the activity (in Unix time milliseconds)
+|int
+|
+|
+|-
+|answers
+|user responses to choice and text-response prompts
+|array of objects
+|
+|
+|-
+|}
+
+==== lines ====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|points
+|connecting coordinates and time points for user drawings
+|array of objects
+|
+|
+|-
+|}
+
+===== points =====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|x
+|horizontal coordinate (in percent of width, from 0 at far left?)
+|numeric
+|
+|
+|-
+|y
+|vertical coordinate (in percent of height, from 0 at far bottom?)
+|numeric
+|
+|
+|-
+|time
+|milliseconds from first point to this point
+|int
+|
+|
+|}
+
+==== answers ====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|result
+|index of user choice (single selection), array of indices of user choices (multiple selection), or literal user response (text entry)
+|int, array of ints, or varchar
+|
+|
+|-
+|time
+|time at which user submitted response (began response?) (in Unix time milliseconds)
+|int
+|
+|
+|}
+
 == organizations ==
 
 ???
