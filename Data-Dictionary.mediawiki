@@ -139,6 +139,34 @@ Mindlogger activities
 |}
 
 ==== questions ====
+{|
+!name!!definition!!datatype!!key!!permissible value
+|-
+|title
+|stimulus prompt text (eg, question text)
+|varchar
+|
+|
+|-
+|type
+|response type
+|varchar
+|
+|&lt;"single_sel", "image_sel", "multi_sel", "text", [audio]&gt;
+|-
+|rows
+|options for multiple or single selection questions
+|array of objects
+|
+|
+|-
+|variable_name
+|item identifier for reference and scoring
+|varchar
+|primary
+|
+|-
+|}
 
 == answers ==
 
