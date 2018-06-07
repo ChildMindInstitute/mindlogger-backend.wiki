@@ -1,12 +1,20 @@
 __TOC__
 
+= Girder =
+
+This section defines the JSON-LD structure of Mindlogger's Girder database.
+
+== activities ==
+
+A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Mindlogger activities.
+
 = PostgresDB =
 
-This section defines the tables in Mindloggers Postgres database and the columns in those tables.
+This section defines the tables in Mindlogger's Postgres database and the columns in those tables.
 
 == acts ==
 
-Mindlogger activities
+Mindlogger activities. Corresponds to '''[[#activities|activities Collection in Girder DB]]'''
 
 {|
 !name!!definition!!datatype!!key!!permissible value
