@@ -8,15 +8,41 @@ This section defines the JSON-LD structure of Mindlogger's Girder database.
 
 A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Mindlogger activities.
 
-=== oslc:modifiedBy ===
+=== meta.pav:createdBy ===
 
-[http://open-services.net/wiki/core/CoreVocabulary/#modifiedBy The URI of a resource describing the entity that most recently modified this resource. The link target is usually a foaf:Person or foaf:Agent, but could be any type. This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property.]
+<blockquote>An agent primary responsible for making the digital artifact or resource representation.
+
+This property is distinct from forming the content, which is indicated with pav:contributedBy or its subproperties; pav:authoredBy, which identifies who authored the knowledge expressed by this resource; and pav:curatedBy, which identifies who curated the knowledge into its current form.<br /><br />
+
+pav:createdBy is more specific than its superproperty dct:creator - which might or might not be interpreted to cover this creator.<br /><br />
+
+For instance, the author wrote &apos;this species has bigger wings than normal&apos; in his log book. The curator, going through the log book and identifying important knowledge, formalizes this as &apos;locus perculus has wingspan &gt; 0.5m&apos;. The creator enters this knowledge as a digital resource in the knowledge system, thus creating the digital artifact (say as JSON, RDF, XML or HTML).<br /><br />
+
+A different example is a news article. pav:authoredBy indicates the journalist who wrote the article. pav:contributedBy can indicate the artist who added an illustration. pav:curatedBy can indicate the editor who made the article conform to the news paper&apos;s style. pav:createdBy can indicate who put the article on the web site.<br /><br />
+
+The software tool used by the creator to make the digital resource (say Protege, Wordpress or OpenOffice) can be indicated with pav:createdWith.<br /><br />
+
+The date the digital resource was created can be indicated with pav:createdOn.<br /><br />
+
+The location the agent was at when creating the digital resource can be made using pav:createdAt.</blockquote>
+&mdash;[http://purl.org/pav/createdBy]
+
+== _id ==
+
+<blockquote>The id of the document.</blockquote>
+&mdash;Girder
+
+=== meta.oslc:modifiedBy ===
+
+<blockquote>The URI of a resource describing the entity that most recently modified this resource. The link target is usually a foaf:Person or foaf:Agent, but could be any type. This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property.</blockquote>
+&mdash;[http://open-services.net/wiki/core/CoreVocabulary/#modifiedBy]
 
 Takes a string "user/<code>user_id</code>" where <code>user_id</code> is the <code>_id</code> of the user in Mindlogger's Girder DB.
 
-=== schema:name ===
+=== meta.schema:name ===
 
-[http://schema.org/name The name of the item.]
+<blockquote>The name of the item.</blockquote>
+&mdash;[http://schema.org/name]
 
 = PostgresDB =
 
@@ -27,19 +53,21 @@ This section defines the tables in Mindlogger's Postgres database and the column
 Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities Collection in Girder DB]]'''
 
 {|
-!name!!definition!!datatype!!key!!permissible value
+!name!!definition!!datatype!!key!!permissible value!!Girder mapping
 |-
 |id
 |primary key
 |autoint
 |primary
 |
+|[[Data-Dictionary#_id|_id]]
 |-
 |title
 |full name of activity
 |varchar
 |
 |
+|[[Data-Dictionary#meta.schemaname|meta.schema:name]]
 |-
 |type
 |kind of activity
@@ -52,6 +80,7 @@ Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities
 |int
 |foreign on users.id
 |
+|[[Data-Dictionary#meta.pavcreatedBy|meta.pav:createdBy]]
 |-
 |act_data
 |activity data (mode, frequency, instructions, etc)
