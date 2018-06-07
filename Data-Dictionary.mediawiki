@@ -27,7 +27,7 @@ The date the digital resource was created can be indicated with pav:createdOn.<b
 The location the agent was at when creating the digital resource can be made using pav:createdAt.</blockquote>
 &mdash;[http://purl.org/pav/createdBy]
 
-== _id ==
+=== _id ===
 
 <blockquote>The id of the document.</blockquote>
 &mdash;Girder
@@ -67,7 +67,7 @@ Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities
 |varchar
 |
 |
-|[[Data-Dictionary#meta.schemaname|meta.schema:name]]
+|[[Data-Dictionary#meta.schemaname|metaschema:name]]
 |-
 |type
 |kind of activity
@@ -80,7 +80,7 @@ Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities
 |int
 |foreign on users.id
 |
-|[[Data-Dictionary#meta.pavcreatedBy|meta.pav:createdBy]]
+|[[Data-Dictionary#meta.pavcreatedBy|metapav:createdBy]]
 |-
 |act_data
 |activity data (mode, frequency, instructions, etc)
