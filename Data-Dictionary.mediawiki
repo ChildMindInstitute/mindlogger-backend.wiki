@@ -8,6 +8,16 @@ This section defines the JSON-LD structure of Mindlogger's Girder database.
 
 A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Mindlogger activities.
 
+=== oslc:modifiedBy ===
+
+[http://open-services.net/wiki/core/CoreVocabulary/#modifiedBy The URI of a resource describing the entity that most recently modified this resource. The link target is usually a foaf:Person or foaf:Agent, but could be any type. This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property.]
+
+Takes a string "user/<code>user_id</code>" where <code>user_id</code> is the <code>_id</code> of the user in Mindlogger's Girder DB.
+
+=== schema:name ===
+
+[http://schema.org/name The name of the item.]
+
 = PostgresDB =
 
 This section defines the tables in Mindlogger's Postgres database and the columns in those tables.
