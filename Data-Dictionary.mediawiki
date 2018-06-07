@@ -14,7 +14,7 @@ This section defines the tables in Mindlogger's Postgres database and the column
 
 == acts ==
 
-Mindlogger activities. Corresponds to '''[[#activities|activities Collection in Girder DB]]'''
+Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities Collection in Girder DB]]'''
 
 {|
 !name!!definition!!datatype!!key!!permissible value
