@@ -67,7 +67,7 @@ Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities
 |varchar
 |
 |
-|[[Data-Dictionary#meta.schemaname|metaschema:name]]
+|[[Data-Dictionary#metaschemaname|meta.schema:name]]
 |-
 |type
 |kind of activity
@@ -80,7 +80,7 @@ Mindlogger activities. Corresponds to '''[[Data-Dictionary#activities|activities
 |int
 |foreign on users.id
 |
-|[[Data-Dictionary#meta.pavcreatedBy|metapav:createdBy]]
+|[[Data-Dictionary#metapavcreatedBy|meta.pav:createdBy]]
 |-
 |act_data
 |activity data (mode, frequency, instructions, etc)
