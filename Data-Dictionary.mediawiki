@@ -6,13 +6,19 @@ This section defines the JSON-LD structure of Mindlogger's Girder database.
 
 == activities ==
 
-A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Folders of Mindlogger activities.
+A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Folders of Mindlogger activities. The Folders directly under the '''activities''' Collection is named with the name of that activity, disregarding abbreviations, respondent versions and version numbers.
+
+=== activities.[Folder] ===
 
 Each Folder in '''activities''' contains 0 or more Folders for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
 
 [Source Project Name] ― [Activity Name] ― [Respondent] Report ([Version Number, Version Date])
 
-=== meta.pav:createdBy ===
+==== activities.[Folder].[Folder] ====
+
+
+
+===== meta.pav:createdBy =====
 
 <blockquote>An agent primary responsible for making the digital artifact or resource representation.
 
@@ -31,12 +37,12 @@ The date the digital resource was created can be indicated with pav:createdOn.<b
 The location the agent was at when creating the digital resource can be made using pav:createdAt.</blockquote>
 &mdash;[http://purl.org/pav/createdBy]
 
-=== _id ===
+===== _id =====
 
 <blockquote>The id of the document.</blockquote>
 &mdash;Girder
 
-=== meta.oslc:modifiedBy ===
+===== meta.oslc:modifiedBy =====
 
 <blockquote>The URI of a resource describing the entity that most recently modified this resource. The link target is usually a foaf:Person or foaf:Agent, but could be any type. This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property.</blockquote>
 &mdash;[http://open-services.net/wiki/core/CoreVocabulary/#modifiedBy]
