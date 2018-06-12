@@ -8,7 +8,9 @@ This section defines the JSON-LD structure of Mindlogger's Girder database.
 
 A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Folders of Mindlogger activities.
 
-Each Folder in '''activities''' contains 0 or more folders for specific versions of that activity.
+Each Folder in '''activities''' contains 0 or more Folders for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
+
+[Source Project Name] ― [Activity Name] ― [Respondent] Report ([Version Number, Version Date])
 
 === meta.pav:createdBy ===
 
