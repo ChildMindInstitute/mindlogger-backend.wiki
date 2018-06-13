@@ -16,10 +16,10 @@ Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.i
 
 ==== activities.[Folder].[Item] ====
 
-===== abbreviation =====
+===== meta.abbreviation =====
 String literal abbreviation, if any.
 
-===== @context =====
+===== meta.@context =====
 [https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
 
 ===== meta.pav:createdBy =====
@@ -59,7 +59,7 @@ Preferably embedded in an object with a <code>@value</code> key and paired with 
 ```
 </nowiki>
 
-===== frequency =====
+===== meta.frequency =====
 
 How often an activity is to be performed.
 
@@ -68,7 +68,7 @@ How often an activity is to be performed.
 <blockquote>The id of the document.</blockquote>
 &mdash;Girder
 
-===== instruction =====
+===== meta.instruction =====
 
 Instruction for the activity.
 
@@ -88,13 +88,13 @@ Preferably embedded in an object with a <code>@value</code> key and paired with 
 ===== activities.[Folder].[Item].[image File] =====
 For draw-on-an-image activities, the image on which to draw. [[Data-Dictionary#image_url|image_url]] is a link to this File.
 
-===== image_url =====
+===== meta.image_url =====
 For draw-on-an-image activities, the URL of [[Data-Dictionary#activitiesfolderitemimage-file|the image]] on which to draw.
 
-===== pav:lastUpdatedOn =====
+===== meta.pav:lastUpdatedOn =====
 Date and time of last update for this item prior to ingestion into this database.
 
-===== mode =====
+===== meta.mode =====
 One item at a time (basic) or two-dimensional matrix (table).
 
 ===== meta.oslc:modifiedBy =====
@@ -122,19 +122,17 @@ Preferably embedded in an object with a <code>@value</code> key and paired with 
 ```
 </nowiki>
 
-===== status =====
+===== meta.status =====
 
 <code>active</code> or <code>inactive</code>.
 
-===== timer =====
+===== meta.timer =====
 
 Maximum time a task is allowed to take. 0 = unlimited time.
 
-===== @type =====
+===== meta.@type =====
 
 The type of activity.
-
-]
 
 = PostgresDB =
 
