@@ -24,6 +24,15 @@ String literal abbreviation, if any.
 
 ===== meta.pav:createdBy =====
 
+Takes an object with the following format as its value:
+<nowiki>
+```json
+{
+  "@id": "user/[user_id]" 
+}
+```
+</nowiki>
+
 <blockquote>An agent primary responsible for making the digital artifact or resource representation.
 
 This property is distinct from forming the content, which is indicated with pav:contributedBy or its subproperties; pav:authoredBy, which identifies who authored the knowledge expressed by this resource; and pav:curatedBy, which identifies who curated the knowledge into its current form.<br /><br />
@@ -98,6 +107,15 @@ Date and time of last update for this item prior to ingestion into this database
 One item at a time (basic) or two-dimensional matrix (table).
 
 ===== meta.oslc:modifiedBy =====
+
+Takes an object with the following format as its value:
+<nowiki>
+```json
+{
+  "@id": "user/[user_id]" 
+}
+```
+</nowiki>
 
 <blockquote>The URI of a resource describing the entity that most recently modified this resource. The link target is usually a foaf:Person or foaf:Agent, but could be any type. This is modeled after dcterms:creator, but Dublin Core currently has no equivalent property.</blockquote>
 &mdash;[http://open-services.net/wiki/core/CoreVocabulary/#modifiedBy]
