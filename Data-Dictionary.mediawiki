@@ -46,6 +46,8 @@ The location the agent was at when creating the digital resource can be made usi
 <blockquote>A description of the item.</blockquote>
 &mdash;[http://schema.org/description]
 
+Preferably embedded in an object with a <code>@value</code> key and paired with a <code>@language</code> [https://tools.ietf.org/html/bcp47#section-4.5 BCP 47]-labeled object, ie,
+
 <nowiki>
 ```json
 {
@@ -57,13 +59,43 @@ The location the agent was at when creating the digital resource can be made usi
 ```
 </nowiki>
 
+===== frequency =====
+
+How often an activity is to be performed.
+
 ===== _id =====
 
 <blockquote>The id of the document.</blockquote>
 &mdash;Girder
 
+===== instruction =====
+
+Instruction for the activity.
+
+Preferably embedded in an object with a <code>@value</code> key and paired with a <code>@language</code> [https://tools.ietf.org/html/bcp47#section-4.5 BCP 47]-labeled object, ie,
+
+<nowiki>
+```json
+{
+  "instruction": {
+    "@value": [instruction],
+    "@language": [language code]
+  }
+}
+```
+</nowiki>
+
+===== activities.[Folder].[Item].[image File] =====
+For draw-on-an-image activities, the image on which to draw. [[Data-Dictionary#image_url|image_url]] is a link to this File.
+
+===== image_url =====
+For draw-on-an-image activities, the URL of [[Data-Dictionary#activitiesfolderitemimage-file|the image]] on which to draw.
+
 ===== pav:lastUpdatedOn =====
 Date and time of last update for this item prior to ingestion into this database.
+
+===== mode =====
+One item at a time (basic) or two-dimensional matrix (table).
 
 ===== meta.oslc:modifiedBy =====
 
@@ -94,9 +126,15 @@ Preferably embedded in an object with a <code>@value</code> key and paired with 
 
 <code>active</code> or <code>inactive</code>.
 
+===== timer =====
+
+Maximum time a task is allowed to take. 0 = unlimited time.
+
 ===== @type =====
 
 The type of activity.
+
+]
 
 = PostgresDB =
 
