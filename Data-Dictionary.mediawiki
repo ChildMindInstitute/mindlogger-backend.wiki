@@ -12,13 +12,13 @@ A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collectio
 
 Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.io/en/latest/user-guide.html#items Items] for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
 
-[Source Project Name] &mdash; [Activity Name] &mdash; [Respondent] Report ([Version Number, Version Date])
+[Source Project Name] &#x2015; [Activity Name] &#x2015; [Respondent] Report ([Version Number, Version Date])
 
 ==== activities.[Folder].[Item] ====
 
 Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.io/en/latest/user-guide.html#items Items] for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
 
-[Source Project Name] &mdash; [Activity Name] &mdash; [Respondent] Report ([Version Number, Version Date])
+[Source Project Name] &#x2015; [Activity Name] &#x2015; [Respondent] Report ([Version Number, Version Date])
 
 ===== meta.abbreviation =====
 String literal abbreviation, if any.
