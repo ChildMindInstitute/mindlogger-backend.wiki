@@ -156,6 +156,30 @@ Maximum time a task is allowed to take. 0 = unlimited time.
 
 The type of activity.
 
+== Users.[user] ==
+
+A Girder [http://girder.readthedocs.io/en/latest/api-docs.html#girder.models.user.User User].
+
+=== admin ===
+
+
+
+=== email ===
+
+String. Email address.
+
+=== firstName ===
+
+String. Given name.
+
+=== lastName ===
+
+String. Family name.
+
+=== login ===
+
+String. Username.
+
 = PostgresDB =
 
 This section defines the tables in Mindlogger's Postgres database and the columns in those tables.
