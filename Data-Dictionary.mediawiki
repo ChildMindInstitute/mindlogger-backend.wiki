@@ -196,6 +196,20 @@ String, default Activity name to display when assigned to a User.
 
 [https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
 
+== Screens ==
+
+Each Screen is one or more presentation elements always displayed together. The Screens Collection is organized into Folders named after the Activities to which the Screens belong.
+
+=== [Folder] ===
+Each Screens Folder contains an Item for each Screen created for an Activity with that Folder's name.
+
+==== [Item] ====
+A Screen, one or more presentation elements always displayed at once.
+
+===== meta.@context =====
+
+[https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
+
 == Users.[user] ==
 
 A Girder [http://girder.readthedocs.io/en/latest/api-docs.html#girder.models.user.User User].
