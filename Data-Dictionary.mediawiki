@@ -8,13 +8,13 @@ This section defines the JSON-LD structure of Mindlogger's Girder database.
 
 A [https://girder.readthedocs.io/en/latest/user-guide.html#collections Collection] containing [https://girder.readthedocs.io/en/latest/user-guide.html#folders Folders] of Mindlogger activities. The Folders directly under the '''activities''' Collection is named with the name of that activity, disregarding abbreviations, respondent versions and version numbers.
 
-=== activities.[Folder] ===
+=== [Folder] ===
 
 Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.io/en/latest/user-guide.html#items Items] for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
 
 [Source Project Name] &#x2015; [Activity Name] &#x2015; [Respondent] Report ([Version Number, Version Date])
 
-==== activities.[Folder].[Item] ====
+==== [Item] ====
 
 Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.io/en/latest/user-guide.html#items Items] for specific versions of that activity, named with the following convention, including only relevant terms and excluding any structural words or punctuation surrounding omitted terms:
 
@@ -22,6 +22,9 @@ Each Folder in '''activities''' contains 0 or more [https://girder.readthedocs.i
 
 ===== meta.abbreviation =====
 String literal abbreviation, if any.
+
+===== meta.accordion =====
+Boolean. If true, display each screen as a fold of an accordion rather than as a sequence of screens.
 
 ===== meta.@context =====
 [https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
@@ -144,6 +147,15 @@ Preferably embedded in an object with a <code>@value</code> key and paired with 
 ```
 </nowiki>
 
+===== meta.respondent =====
+String, {"self", "parent", "teacher", "doctor", [etc.]}, if specified.
+
+===== meta.screens =====
+Array of objects. The array is the default sequence of screens presented for this activity (ie, the sequence one would see if one pressed "Skip" on each screen). Each object in the array is keyed with "@id".
+
+====== @id ======
+String, "item/" concatenated with the Girder_id of the relevant Screen (eg, "item/5b3be9fcad970926e0bca0fb")
+
 ===== meta.status =====
 
 <code>active</code> or <code>inactive</code>.
@@ -155,6 +167,34 @@ Maximum time a task is allowed to take. 0 = unlimited time.
 ===== meta.@type =====
 
 The type of activity.
+
+== Schedules ==
+
+Folders of sets of activities that can be assigned to Users, grouped by frequency of requested responses.
+
+=== [Folder] ===
+
+Each Folder in Schedules represents a frequency of responses, eg, "Daily".
+
+==== [Item] ====
+
+Each Item in a Schedules Folder represents a specific assignable sequence of Activities, eg, "Healthy Brain Network Weekly"
+
+===== meta.activities =====
+
+An array of objects, each representing an Activity
+
+====== @id ======
+
+String, "item/" concatenated with the Girder_id of the relevant Activity (eg, "item/5b3be9fcad970926e0bca0fb")
+
+====== name ======
+
+String, default Activity name to display when assigned to a User.
+
+===== meta.@context =====
+
+[https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
 
 == Users.[user] ==
 
