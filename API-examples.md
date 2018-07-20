@@ -132,9 +132,68 @@ girder_connection.post(
 ```
 # CRUD volumes
 ## create volumes
+```python
+volumes_id = girder_connection.get(
+    "collection?text=Volumes"
+)[0]["_id"]
+girder_connection.post(
+    "&".join([
+        "folder?name={}".format(volume_name),
+        "parentId={}".format(volumes_id),
+        "parentType=collection"
+    ])
+)
+```
 ## read volumes
+```python
+girder_connection.get(
+    "&".join([
+        "folder?parentType=folder&parentId={}".format(
+            girder_connection.get(
+                "&".join([
+                    "folder?parentType=collection",
+                    "parentId={}".format(volumes_id),
+                    "text={}".format(volume_name)
+                ])
+            )[0]["_id"]
+        )
+    ])
+) # list folders in Volume
+```
 ## update volumes
+```python
+import json
+girder_connection.put(
+    "folder/{}".format(
+        girder_connection.get(
+            "&".join([
+                "folder?parentType=collection",
+                "parentId={}".format(volumes_id),
+                "text={}".format(volume_name)
+            ])
+        )[0]["_id"]
+    ),
+    parameters={
+        "metadata": json.dumps(
+            {'status': 'inactive'}
+        )
+    }
+) # make volume's status inactive
+```
 ## delete volumes
+```python
+girder_connection.delete(
+    "folder/{}".format(
+        girder_connection.get(
+            "&".join([
+                "folder?parentType=collection",
+                "parentId={}".format(volumes_id),
+                "text={}".format(volume_name)
+            ])
+        )[0]["_id"]
+    )
+)
+```
 # CRUD activities in volume
 ## create activity
 ## read activity
