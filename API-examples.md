@@ -24,6 +24,8 @@
 	- [update screen](#update-screen)
 	- [delete screen](#delete-screen)
 
+In this set of example code blocks, variables may not be assigned on this page or may be assigned in examples earlier on the page.
+
 # Login/Sign up User
 ## login
 ```python
