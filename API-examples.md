@@ -16,7 +16,7 @@
 - [CRUD activities in volume](#crud-activities-in-volume)
 	- [create activity](#create-activity)
 	- [read activity](#read-activity)
-		- [list Items (Activity versions) within a named Activity Folder](#list-items-activity-versions-within-a-named-activity-folder)
+		- [list Folders (Activity versions) within a named Activity Folder](#list-folders-activity-versions-within-a-named-activity-folder)
 		- [load an image from an Activity](#load-an-image-from-an-activity)
 	- [update activity](#update-activity)
 		- [create a default sequence of screens](#create-a-default-sequence-of-screens)
@@ -284,7 +284,7 @@ activity_version_id = girder_connection.post(
 )["_id"] # create a version Item of the Activity in the Activity Folder; store the _id to a variable
 ```
 ## read activity
-### list Items (Activity versions) within a named Activity Folder
+### list Folders (Activity versions) within a named Activity Folder
 ```python
 activities_id = girder_connection.get(
     "&".join([
