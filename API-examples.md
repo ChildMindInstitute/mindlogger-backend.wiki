@@ -196,9 +196,231 @@ girder_connection.delete(
 ```
 # CRUD activities in volume
 ## create activity
+```python
+from datetime import datetime
+import json
+import tzlocal
+from urllib.parse import quote
+
+activities_id = girder_connection.post(
+    "&".join([
+        "folder?name=Activities",
+        "parentId={}".format(volume_id),
+        "parentType=folder",
+        "reuseExisting=true"
+    ])
+)["_id"] # create or find the Activities Folder in the relevant Volume; store the _id to a variable
+
+activity_id = girder_connection.post(
+    "&".join([
+        "folder?name={}".format(activity_name),
+        "parentId={}".format(activities_id),
+        "parentType=folder",
+        "reuseExisting=true"
+    ])
+)["_id"] # create or find the Activity Folder in the relevant Volume.Activities; store the _id to a variable
+
+activity_version_id = girder_connection.post(
+    "&".join([
+        "item?name={}".format(
+            "{} ({})".format(
+                activity_name,
+                date.today().strftime("%F")
+            )
+        ),
+        "folderId={}".format(activity_id),
+        "reuseExisting=true",
+        "metadata={}".format(
+            quote(
+                json.dumps(
+                    {
+                        "@context": {
+                            "@base": "http://localhost:8080/api/v1/",
+                            "devices": "http://www.w3id.org/abdn/irp/devices/",
+                            "nidm": "http://nidm.nidash.org/specs/nidm-experiment.html#",
+                            "oslc": "http://open-services.net/ns/core#",
+                            "pav": "http://purl.org/pav/",
+                            "pav:lastUpdatedOn": {
+                                "@type": "xsd:dateTime"
+                            },
+                            "schema": "http://schema.org/",
+                            "schema:description": {
+                                "@type": "xsd:string"
+                            },
+                            "schema:name": {
+                                "@type": "xsd:string"
+                            },
+                            "xsd": "http://www.w3.org/2001/XMLSchema"
+                        },
+                        "oslc:modifiedBy": [
+                            {
+                                "@id": "user/{}".format(
+                                    girder_connection.get(
+                                        "user/me"
+                                    )["_id"]
+                                )
+                            }
+                        ],
+                        "pav:lastUpdatedOn": datetime.now(
+                            tzlocal.get_localzone()
+                        ).strftime("%FT%T.%f%z"),
+                        "schema:name": {
+                            "@language": "en-US",
+                            "@value": activity_name
+                        }
+                    }
+                )
+            )
+        )
+    ])
+)["_id"] # create a version Item of the Activity in the Activity Folder; store the _id to a variable
+```
 ## read activity
+### list Items (Activity versions) within a named Activity Folder
+```python
+activities_id = girder_connection.get(
+    "&".join([
+        "folder?parentType=folder",
+        "parentId={}".format(
+            girder_connection.get(
+                "&".join([
+                    "folder?parentType=collection",
+                    "parentId={}".format(volumes_id),
+                    "text={}".format(volume_name)
+                ])
+            )[0]["_id"]
+        ),
+        "name={}".format(
+            "Activities"
+        )
+    ])
+)[0]["_id"] # get "Activities" _id within Volume
+activity_id = girder_connection.get(
+    "&".join([
+        "folder?parentType=folder",
+        "parentId={}".format(
+            activities_id
+        ),
+        "name={}".format(
+            activity_name
+        )
+    ])
+)[0]["_id"] # get _id of named Activity
+girder_connection.get(
+    "&".join([
+        "item?folderId={}".format(
+            activity_id
+        )
+    ])
+) # list Items within Activity
+```
+### load an image from an Activity
+```python
+from IPython.display import Image
+
+activity_version_id = girder_connection.get(
+    "&".join([
+        "item?folderId={}".format(
+            activity_id
+        )
+    ])
+)[0]["_id"] # get the _id of the first Image
+girder_connection.downloadFile(
+    fileId=girder_connection.get(
+        "item/{}/files".format(activity_version_id)
+    )[0]["_id"],
+    path=os.path.join(
+        os.getcwd(),
+        girder_connection.get(
+            "item/{}/files".format(activity_version_id)
+        )[0]["name"]
+    )
+) # download the Image
+Image(
+    filename=os.path.join(
+        os.getcwd(),
+        girder_connection.get(
+            "item/{}/files".format(activity_version_id)
+        )[0]["name"]
+    )
+) # display the Image
+```
 ## update activity
+### rename, move, and update metadata
+```python
+meta = girder_connection.get(
+    "item/{}".format(activity_version_id)
+)['meta'] # get existing metadata
+meta['schema:name']["@value"] = new_name # set new name in metadata
+meta['oslc:modifiedBy'] = [
+    {
+        "@id": user_id 
+    } for user_id in set(
+        user["@id"] for user in meta['oslc:modifiedBy']
+    )
+] # add self to list of modifying users if not already included
+meta['pav:lastUpdatedOn'] = datetime.now(
+    tzlocal.get_localzone()
+).strftime("%FT%T.%f%z") # set lastUpdatedOn to now
+girder_connection.put(
+    "&".join([
+        "item/{}?name={}".format(
+            activity_version_id,
+            "{} ({})".format(
+                new_name,
+                date.today().strftime("%F")
+            )
+        ), # rename activity version
+        "folderId={}".format(
+            girder_connection.post(
+                "&".join([
+                    "folder?parentId={}".format(
+                        activities_id
+                    ),
+                    "parentType=folder",
+                    "name={}".format(
+                        new_name
+                    ),
+                    "reuseExisting=true"
+                ])
+            )["_id"]
+        ), # move to new_name activity folder, creating if not exists
+        "metadata={}".format(quote(json.dumps(meta))), # update metadata,
+        "reuseExisting=true"
+    ])
+)
+```
+### upload a File to an Activity
+```python
+from urllib.request import urllopen
+
+image_stream = urlopen(url_or_filepath) # url_or_filepath includes protocol, eg, "https://", "file://", "ftp://"
+
+img_id = girder_connection.uploadFile(
+    parentId=activity_version_id, # Item or Folder to save the File under; most API endpoints also require specifying whether the parent is a Folder or an Item; this particular Python call figures it out on its own
+    stream=image_stream,
+    name=".".join([
+        new_name,
+        image_stream.info()["Content-Type"].split("/")[-1]
+    ]), # name to save the File as in Mindlogger, including extension
+    size=int(
+        image_stream.info()["Content-Length"]
+    ) # size of the File in bytes
+)["_id"]
+```
 ## delete activity
+### delete activity version
+```python
+girder_connection.delete(
+    "item/{}".format(activity_version_id)
+)
+```
+### delete activity folder
+```python
+girder_connection.delete(
+    "folder/{}".format(folder_id)
+)
+```
 # CRUD screens in activity
 ## create screen
 ## read screen
