@@ -434,7 +434,7 @@ girder_connection.put(
 ```
 ### upload a File to an Activity
 ```python
-from urllib.request import urllopen
+from urllib.request import urlopen
 
 image_stream = urlopen(url_or_filepath) # url_or_filepath includes protocol, eg, "https://", "file://", "ftp://"
 
