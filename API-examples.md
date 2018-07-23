@@ -315,11 +315,12 @@ activity_id = girder_connection.get(
 )[0]["_id"] # get _id of named Activity
 girder_connection.get(
     "&".join([
-        "item?folderId={}".format(
+        "folder?parentId={}".format(
             activity_id
-        )
+        ),
+        "parentType=folder"
     ])
-) # list Items within Activity
+) # list Folders (versions) within Activity
 ```
 ### load an image from an Activity
 ```python
@@ -327,19 +328,20 @@ from IPython.display import Image
 
 activity_version_id = girder_connection.get(
     "&".join([
-        "item?folderId={}".format(
+        "folder?parentId={}".format(
             activity_id
-        )
+        ),
+        "parentType=folder"
     ])
 )[0]["_id"] # get the _id of the first Image
 girder_connection.downloadFile(
     fileId=girder_connection.get(
-        "item/{}/files".format(activity_version_id)
+        "folder/{}/files".format(activity_version_id)
     )[0]["_id"],
     path=os.path.join(
         os.getcwd(),
         girder_connection.get(
-            "item/{}/files".format(activity_version_id)
+            "folder/{}/files".format(activity_version_id)
         )[0]["name"]
     )
 ) # download the Image
@@ -347,7 +349,7 @@ Image(
     filename=os.path.join(
         os.getcwd(),
         girder_connection.get(
-            "item/{}/files".format(activity_version_id)
+            "folder/{}/files".format(activity_version_id)
         )[0]["name"]
     )
 ) # display the Image
@@ -356,7 +358,7 @@ Image(
 ### rename, move, and update metadata
 ```python
 meta = girder_connection.get(
-    "item/{}".format(activity_version_id)
+    "folder/{}".format(activity_version_id)
 )['meta'] # get existing metadata
 meta['schema:name']["@value"] = new_name # set new name in metadata
 meta['oslc:modifiedBy'] = [
@@ -371,7 +373,7 @@ meta['pav:lastUpdatedOn'] = datetime.now(
 ).strftime("%FT%T.%f%z") # set lastUpdatedOn to now
 girder_connection.put(
     "&".join([
-        "item/{}?name={}".format(
+        "folder/{}?name={}".format(
             activity_version_id,
             "{} ({})".format(
                 new_name,
@@ -404,7 +406,8 @@ from urllib.request import urllopen
 image_stream = urlopen(url_or_filepath) # url_or_filepath includes protocol, eg, "https://", "file://", "ftp://"
 
 img_id = girder_connection.uploadFile(
-    parentId=activity_version_id, # Item or Folder to save the File under; most API endpoints also require specifying whether the parent is a Folder or an Item; this particular Python call figures it out on its own
+    parentId=activity_version_id,
+    parentType=folder,
     stream=image_stream,
     name=".".join([
         new_name,
@@ -419,7 +422,7 @@ img_id = girder_connection.uploadFile(
 ### delete activity version
 ```python
 girder_connection.delete(
-    "item/{}".format(activity_version_id)
+    "folder/{}".format(activity_version_id)
 )
 ```
 ### delete activity folder
@@ -433,3 +436,8 @@ girder_connection.delete(
 ## read screen
 ## update screen
 ## delete screen
+```python
+girder_connection.delete(
+    "item/{}".format(screen_id)
+)
+```
