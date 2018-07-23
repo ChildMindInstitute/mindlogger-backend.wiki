@@ -19,6 +19,7 @@
 		- [list Items (Activity versions) within a named Activity Folder](#list-items-activity-versions-within-a-named-activity-folder)
 		- [load an image from an Activity](#load-an-image-from-an-activity)
 	- [update activity](#update-activity)
+		- [create a default sequence of screens](#create-a-default-sequence-of-screens)
 		- [rename, move, and update metadata](#rename-move-and-update-metadata)
 		- [upload a File to an Activity](#upload-a-file-to-an-activity)
 	- [delete activity](#delete-activity)
@@ -26,8 +27,8 @@
 		- [delete activity folder](#delete-activity-folder)
 - [CRUD screens in activity](#crud-screens-in-activity)
 	- [create screen](#create-screen)
-	- [read screen](#read-screen)
-	- [update screen](#update-screen)
+	- [read & update screen](#read-update-screen)
+		- [add conditional logic based on option values](#add-conditional-logic-based-on-option-values)
 	- [delete screen](#delete-screen)
 
 In this set of example code blocks, variables may not be assigned on this page or may be assigned in examples earlier on the page.
@@ -355,6 +356,38 @@ Image(
 ) # display the Image
 ```
 ## update activity
+### create a default sequence of screens
+In this example, the default sequence is a sequence of three screens in a list or array that excludes the second screen, which presumably is conditional on a response in the first screen.
+```python
+meta = girder_connection.get(
+    "folder/{}".format(activity_version_id)
+)["meta"]
+
+meta["screens"] = [
+    {
+        "@id": "item/{}".format(screens_ids[0])
+    },
+    {
+        "@id": "item/{}".format(screens_ids[2])
+    },
+    {
+        "@id": "item/{}".format(screens_ids[3])
+    }
+]
+
+girder_connection.put(
+    "?".join([
+        "folder/{}".format(activity_version_id),
+        "metadata={}".format(
+            quote(
+                json.dumps(
+                    meta # dictionary
+                )
+            )
+        )
+    ])
+)
+```
 ### rename, move, and update metadata
 ```python
 meta = girder_connection.get(
@@ -433,8 +466,61 @@ girder_connection.delete(
 ```
 # CRUD screens in activity
 ## create screen
-## read screen
-## update screen
+```python
+screen_id = girder_connection.post(
+    "&".join([
+        "item?name={}".format(
+            screen_name
+        ),
+        "folderId={}".format(activity_version_id),
+        "reuseExisting=true",
+        "metadata={}".format(
+            quote(
+                json.dumps(
+                    meta # dictionary
+                )
+            )
+        )
+    ])
+)["_id"] # create a Screen in the Activity Folder; store the _id to a variable
+```
+## read & update screen
+### add conditional logic based on option values
+In this example, `screens_ids` is a list or array of Girder_id strings pointing to screens.
+After reading each option in the first screen, we add a `'next_screen'` entry (pointing to the second screen) to each option whose value is not `None`. For options with value `None`, the current `'next_screen'` entry is kept if one exists, otherwise the next screen in the default sequence follows the first question in `screens_ids`.
+```python
+meta = girder_connection.get(
+    "item/{}".format(screens_ids[0])
+)["meta"]
+meta['options'] = [
+    *[
+        {
+            **option,
+            'next_screen': {
+                "@id": "item/{}".format(
+                    screens_ids[1]
+                )
+            }
+        } for option in meta['options'] if option['value'] is not None
+    ],
+    *[
+        option for option in meta['options'] if option['value'] is None
+    ]
+]
+
+girder_connection.put(
+    "?".join([
+        "item/{}".format(screens_ids[0]),
+        "metadata={}".format(
+            quote(
+                json.dumps(
+                    meta
+                )
+            )
+        )
+    ])
+)
+```
 ## delete screen
 ```python
 girder_connection.delete(
