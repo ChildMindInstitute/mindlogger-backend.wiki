@@ -40,7 +40,7 @@ girder_connection = gc.GirderClient(
     apiUrl='http://mindlogger-girder-atlas.a4vwd5q7ib.us-east-1.elasticbeanstalk.com/api/v1'
 )
 girder_connection.authenticate(
-    user=username,
+    username=username,
     password=password,
     apiKey=apiKey
 )
