@@ -146,7 +146,8 @@ girder_connection.post(
     "&".join([
         "folder?name={}".format(volume_name),
         "parentId={}".format(volumes_id),
-        "parentType=collection"
+        "parentType=collection",
+        "reuseExisting=true"
     ])
 )
 ```
