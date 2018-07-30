@@ -35,6 +35,28 @@ In this set of example code blocks, variables may not be assigned on this page o
 
 # Login/Sign up User
 ## login
+For most API connections, the `authToken.token` string provided at login is required for subsequent actions.
+```javascript
+var which_girder = "dev"
+fetch('config.json')
+  .then(response => response.json())
+  .then(jsonResponse => {
+    window.host = jsonResponse["girder-"+which_girder]["host"]
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var auth_response = this.responseText;
+        window.authToken = JSON.parse(auth_response)["authToken"]["token"]
+        console.log(auth_response);
+      }
+    });
+    xhr.open("GET", "http://" + host + "/api/v1/user/authentication", true);
+    xhr.setRequestHeader("Girder-Authorization", "Basic " + btoa(jsonResponse["girder-"+which_girder]["user"] + ":" + jsonResponse["girder-"+which_girder]["password"]));
+    xhr.send( null );
+});
+```
+The Python API client handles the `authToken` implicitly.
 ```python
 import girder_client as gc
 girder_connection = gc.GirderClient(
@@ -48,6 +70,26 @@ girder_connection.authenticate(
 ```
 ## sign up
 ### password supplied
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+var data = new FormData();
+data.append('login', username);
+data.append('email', email);
+data.append('firstName', firstname);
+data.append('lastName', lastname);
+data.append('password', password);
+data.append('admin', false);
+data.append('token', window.authToken);
+xhr.open("POST", "http://" + window.host + "/api/v1/user", true);
+xhr.send(data);
+```
+
 ```python
 girder_connection.post(
     "&".join([
@@ -61,6 +103,37 @@ girder_connection.post(
 ) # create new user
 ```
 ### no password supplied
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+    xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        console.log(this.responseText);
+      }
+    });
+    data = new FormData();
+    data.append('email', email);
+    xhr.open("PUT", "http://" + jsonResponse["girder-dev"]["host"] + "/api/v1/user/password/temporary", true);
+    xhr.send(data);
+  }
+});
+var data = new FormData();
+data.append('login', username);
+data.append('email', email);
+data.append('firstName', firstname);
+data.append('lastName', lastname);
+data.append('password', (crypto.getRandomValues(new Uint32Array(1))*12).toString());
+data.append('admin', false);
+data.append('token', window.authToken);
+xhr.open("POST", "http://" + window.host + "/api/v1/user", true);
+xhr.send(data);
+```
+
 ```python
 import random
 import string
@@ -89,6 +162,48 @@ girder_connection.put(
 ```
 # Assign user role from admin user, invite user
 ## assign role
+Assign a user to the "Viewers" group
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var group = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var users = JSON.parse(this.responseText);
+        for (var i = 0; i < users.length; i++) {
+          if (users[i]["email"] == email) {
+            var user = users[i]["_id"];
+          }
+        }
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText)
+          }
+        });
+        var data = new FormData();
+        data.append('userId', user);
+        data.append('quiet', true);
+        data.append('force', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/group/" + group + "/invitation");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/user?text=" + email, true);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/group?text=Viewers&exact=True", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ### pull all groups and users in an API call
 ```python
 role = "Viewers"
@@ -128,6 +243,48 @@ girder_connection.post(
 )
 ```
 ## invite user
+Invite user to "Users" group:
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var group = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var users = JSON.parse(this.responseText);
+        for (var i = 0; i < users.length; i++) {
+          if (users[i]["email"] == email) {
+            var user = users[i]["_id"];
+          }
+        }
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText)
+          }
+        });
+        var data = new FormData();
+        data.append('userId', user);
+        data.append('quiet', false);
+        data.append('force', false);
+        xhr.open("POST", "http://" + window.host + "/api/v1/group/" + group + "/invitation");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/user?text=" + email, true);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/group?text=Users&exact=True", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.post(
     "".join([
