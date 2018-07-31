@@ -442,7 +442,6 @@ girder_connection.put(
 ```
 ## delete volumes
 ```javascript
-var volume_name="Krusty Krab";
 var xhr = new XMLHttpRequest();
 xhr.withCredentials = true;
 xhr.addEventListener("readystatechange", function () {
@@ -489,6 +488,119 @@ girder_connection.delete(
 ```
 # CRUD activities in volume
 ## create activity
+```javascript
+var now = new Date().toISOString();
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var activities_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                var activity_id = JSON.parse(this.responseText)["_id"];
+                var xhr = new XMLHttpRequest();
+                xhr.withCredentials = true;
+                xhr.addEventListener("readystatechange", function () {
+                  if (this.readyState === 4) {
+                    var my_id = JSON.parse(this.responseText)["_id"];
+                    var xhr = new XMLHttpRequest();
+                    xhr.withCredentials = true;
+                    xhr.addEventListener("readystatechange", function () {
+                      if (this.readyState === 4) {
+                        console.log(this.responseText);
+                      }
+                    });
+                    var data = new FormData();
+                    data.append('name', activity_name + " (" + now.substring(0,10) + ")");
+                    data.append('parentId', activity_id);
+                    data.append('parentType', 'folder');
+                    data.append('reuseExisting', true);
+                    data.append('metadata', JSON.stringify({
+                                '@context': {
+                                    "@base": "http://localhost:8080/api/v1/",
+                                    "devices": "http://www.w3id.org/abdn/irp/devices/",
+                                    "nidm": "http://nidm.nidash.org/specs/nidm-experiment.html#",
+                                    "oslc": "http://open-services.net/ns/core#",
+                                    "pav": "http://purl.org/pav/",
+                                    "pav:lastUpdatedOn": {
+                                        "@type": "xsd:dateTime"
+                                    },
+                                    "schema": "http://schema.org/",
+                                    "schema:description": {
+                                        "@type": "xsd:string"
+                                    },
+                                    "schema:name": {
+                                        "@type": "xsd:string"
+                                    },
+                                    "xsd": "http://www.w3.org/2001/XMLSchema"
+                                },
+                                "oslc:modifiedBy": [
+                                    {
+                                        "@id": "user/" + my_id
+                                    }
+                                ],
+                                "pav:lastUpdatedOn": now,
+                                "schema:name": {
+                                    "@language": "en-US",
+                                    "@value": activity_name
+                                }
+                              }));
+                    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+                    xhr.setRequestHeader("Girder-Token", window.authToken);
+                    xhr.send(data);
+                      }
+                    });
+                xhr.open("GET", "http://" + window.host + "/api/v1/user/me");
+                xhr.setRequestHeader("Girder-Token", window.authToken);
+                xhr.send(null);
+              }
+            });
+            var data = new FormData();
+            data.append('name', activity_name);
+            data.append('parentId', activities_id);
+            data.append('parentType', 'folder');
+            data.append('reuseExisting', true);
+            xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data);
+          }        
+        });
+        var data = new FormData();
+        data.append('name', "Activities");
+        data.append('parentId', volume_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 from datetime import datetime
 import json
@@ -515,7 +627,7 @@ activity_id = girder_connection.post(
 
 activity_version_id = girder_connection.post(
     "&".join([
-        "item?name={}".format(
+        "folder?name={}".format(
             "{} ({})".format(
                 activity_name,
                 date.today().strftime("%F")
@@ -566,10 +678,77 @@ activity_version_id = girder_connection.post(
             )
         )
     ])
-)["_id"] # create a version Item of the Activity in the Activity Folder; store the _id to a variable
+)["_id"] # create a version Folder of the Activity in the Activity Folder; store the _id to a variable
 ```
 ## read activity
 ### list Folders (Activity versions) within a named Activity Folder
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var activities_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                var activity_id = JSON.parse(this.responseText)["_id"];
+                var xhr = new XMLHttpRequest();
+                xhr.withCredentials = true;
+                xhr.addEventListener("readystatechange", function () {
+                  if (this.readyState === 4) {
+                    console.log(this.responseText);
+                  }
+                });
+                xhr.open("GET", "http://" + window.host + "/api/v1/folder?parentType=folder&parentId=" + activity_id);
+                xhr.setRequestHeader("Girder-Token", window.authToken);
+                xhr.send(null);
+              }
+            });
+            var data = new FormData();
+            data.append('parentType', 'folder');
+            data.append('parentId', activities_id);
+            data.append('name', activity_name);
+            data.append('reuseExisting', true);
+            xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data);
+          }
+        });
+        var data = new FormData();
+        data.append('name', "Activities");
+        data.append('parentId', volume_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 activities_id = girder_connection.get(
     "&".join([
@@ -600,15 +779,105 @@ activity_id = girder_connection.get(
     ])
 )[0]["_id"] # get _id of named Activity
 girder_connection.get(
-    "&".join([
-        "folder?parentId={}".format(
-            activity_id
-        ),
-        "parentType=folder"
-    ])
-) # list Folders (versions) within Activity
+    "item?folderId={}".format(
+        activity_id
+    )
+) # list Items (versions) within Activity
 ```
-### load an image from an Activity
+### load an image from an Activity's first Screen
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var activities_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                var activity_id = JSON.parse(this.responseText)["_id"];
+                var xhr = new XMLHttpRequest();
+                xhr.withCredentials = true;
+                xhr.addEventListener("readystatechange", function () {
+                  if (this.readyState === 4) {
+                    var activity_version_id = JSON.parse(this.responseText)["_id"];
+                    var xhr = new XMLHttpRequest();
+                    xhr.withCredentials = true;
+                    xhr.addEventListener("readystatechange", function () {
+                      if (this.readyState === 4) {
+                        var item_id = JSON.parse(this.responseText)[0]["_id"]; // get first Item in Activity Version Folder
+                        var xhr = new XMLHttpRequest();
+                        xhr.withCredentials = true;
+                        xhr.addEventListener("readystatechange", function () {
+                          if (this.readyState === 4) {
+                            var image = JSON.parse(this.responseText)[0];
+                            document.getElementById("image").src = "http://" + window.host + "/api/v1/file/" + image["_id"] + "/download?contentDisposition=inline";
+                          }
+                        });
+                        xhr.open("GET", "http://" + window.host + "/api/v1/item/" + item_id + "/files");
+                        xhr.setRequestHeader("Girder-Token", window.authToken);
+                        xhr.send(null);
+                      }
+                    });
+                    xhr.open("GET", "http://" + window.host + "/api/v1/item?folderId=" + activity_version_id);
+                    xhr.setRequestHeader("Girder-Token", window.authToken);
+                    xhr.send(null);
+                  }
+                });
+                var data = new FormData();
+                data.append('parentId', activity_id);
+                data.append('parentType', 'folder');
+                data.append('name', activity_version);
+                data.append('reuseExisting', true);
+                xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+                xhr.setRequestHeader("Girder-Token", window.authToken);
+                xhr.send(data);
+              }
+            });
+            var data = new FormData();
+            data.append('parentType', 'folder');
+            data.append('parentId', activities_id);
+            data.append('name', activity_name);
+            data.append('reuseExisting', true);
+            xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data);
+          }
+        });
+        var data = new FormData();
+        data.append('name', "Activities");
+        data.append('parentId', volume_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 from IPython.display import Image
 
@@ -619,15 +888,18 @@ activity_version_id = girder_connection.get(
         ),
         "parentType=folder"
     ])
-)[0]["_id"] # get the _id of the first Image
+)[0]["_id"]
+screen_id = girder_connection.get(
+    "item?folderId={}".format(activity_version_id)
+)[0]["_id"] # get Activity's first Screen's _id
 girder_connection.downloadFile(
     fileId=girder_connection.get(
-        "folder/{}/files".format(activity_version_id)
+        "item/{}/files".format(screen_id)
     )[0]["_id"],
     path=os.path.join(
         os.getcwd(),
         girder_connection.get(
-            "folder/{}/files".format(activity_version_id)
+            "item/{}/files".format(screen_id)
         )[0]["name"]
     )
 ) # download the Image
@@ -635,7 +907,7 @@ Image(
     filename=os.path.join(
         os.getcwd(),
         girder_connection.get(
-            "folder/{}/files".format(activity_version_id)
+            "item/{}/files".format(screen_id)
         )[0]["name"]
     )
 ) # display the Image
@@ -645,7 +917,7 @@ Image(
 In this example, the default sequence is a sequence of three screens in a list or array that excludes the second screen, which presumably is conditional on a response in the first screen.
 ```python
 meta = girder_connection.get(
-    "folder/{}".format(activity_version_id)
+    "item/{}".format(activity_version_id)
 )["meta"]
 
 meta["screens"] = [
