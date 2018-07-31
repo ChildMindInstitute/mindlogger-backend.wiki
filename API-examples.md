@@ -296,6 +296,33 @@ girder_connection.post(
 ```
 # CRUD volumes
 ## create volumes
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        console.log(this.responseText)
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 volumes_id = girder_connection.get(
     "collection?text=Volumes"
@@ -310,6 +337,39 @@ girder_connection.post(
 )
 ```
 ## read volumes
+List folders in a Volume
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)[0]["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText)
+          }
+        });
+        xhr.open("GET", "http://" + window.host + "/api/v1/folder?parentType=folder&parentId=" + volume_id);
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(null);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/folder?parentType=collection&parentId=" + volumes_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.get(
     "&".join([
@@ -326,6 +386,41 @@ girder_connection.get(
 ) # list folders in Volume
 ```
 ## update volumes
+Make Volume's `status` `inactive`
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)[0]["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText)
+          }
+        });
+        var data = new FormData();
+        data.append('metadata', JSON.stringify({'status': 'inactive'}));
+        xhr.open("PUT", "http://" + window.host + "/api/v1/folder/" + volume_id);
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/folder?parentType=collection&parentId=" + volumes_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+``` 
 ```python
 import json
 girder_connection.put(
@@ -346,6 +441,39 @@ girder_connection.put(
 ) # make volume's status inactive
 ```
 ## delete volumes
+```javascript
+var volume_name="Krusty Krab";
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)[0]["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText)
+          }
+        });
+        xhr.open("DELETE", "http://" + window.host + "/api/v1/folder/" + volume_id);
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(null);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/folder?parentType=collection&parentId=" + volumes_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.delete(
     "folder/{}".format(
