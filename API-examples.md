@@ -996,8 +996,14 @@ from urllib.request import urlopen
 image_stream = urlopen(url_or_filepath) # url_or_filepath includes protocol, eg, "https://", "file://", "ftp://"
 
 img_id = girder_connection.uploadFile(
-    parentId=activity_version_id,
-    parentType=folder,
+    parentId=girder_connection.post(
+        "&".join([
+            "item?folderId={}".format(activity_version_id),
+            "name=Images",
+            "reuseExisting=true"
+        ])
+    )["_id"], # create or find "Images" Item in Activity Version Folder
+    parentType="item",
     stream=image_stream,
     name=".".join([
         new_name,
@@ -1010,12 +1016,162 @@ img_id = girder_connection.uploadFile(
 ```
 ## delete activity
 ### delete activity version
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var activities_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                var activity_id = JSON.parse(this.responseText)["_id"];
+                var xhr = new XMLHttpRequest();
+                xhr.withCredentials = true;
+                xhr.addEventListener("readystatechange", function () {
+                  if (this.readyState === 4) {
+                    var activity_version_id = JSON.parse(this.responseText)["_id"];
+                    var xhr = new XMLHttpRequest();
+                    xhr.withCredentials = true;
+                    xhr.addEventListener("readystatechange", function () {
+                      if (this.readyState === 4) {
+                        console.log(this.response);
+                      }
+                    });
+                    xhr.open("DELETE", "http://" + window.host + "/api/v1/folder/" + activity_version_id);
+                    xhr.setRequestHeader("Girder-Token", window.authToken);
+                    xhr.send(null);
+                  }
+                });
+                var data = new FormData();
+                data.append('parentId', activity_id);
+                data.append('parentType', 'folder');
+                data.append('name', activity_version);
+                data.append('reuseExisting', true);
+                xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+                xhr.setRequestHeader("Girder-Token", window.authToken);
+                xhr.send(data);
+              }
+            });
+            var data = new FormData();
+            data.append('parentType', 'folder');
+            data.append('parentId', activities_id);
+            data.append('name', activity_name);
+            data.append('reuseExisting', true);
+            xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data);
+          }
+        });
+        var data = new FormData();
+        data.append('name', "Activities");
+        data.append('parentId', volume_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.delete(
     "folder/{}".format(activity_version_id)
 )
 ```
 ### delete activity folder
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var volumes_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var volume_id = JSON.parse(this.responseText)["_id"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var activities_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                var activity_id = JSON.parse(this.responseText)["_id"];
+                var xhr = new XMLHttpRequest();
+                xhr.withCredentials = true;
+                xhr.addEventListener("readystatechange", function () {
+                  if (this.readyState === 4) {
+                    console.log(this.response);
+                  }
+                });
+                var data = new FormData();
+                xhr.open("DELETE", "http://" + window.host + "/api/v1/folder/" + activity_id);
+                xhr.setRequestHeader("Girder-Token", window.authToken);
+                xhr.send(null);
+              }
+            });
+            var data = new FormData();
+            data.append('parentType', 'folder');
+            data.append('parentId', activities_id);
+            data.append('name', activity_name);
+            data.append('reuseExisting', true);
+            xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data);
+          }
+        });
+        var data = new FormData();
+        data.append('name', "Activities");
+        data.append('parentId', volume_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    var data = new FormData();
+    data.append('name', volume_name);
+    data.append('parentType', 'collection');
+    data.append('parentId', volumes_id);
+    data.append('reuseExisting', true);
+    xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(data);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/collection?text=Volumes", true);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.delete(
     "folder/{}".format(folder_id)
