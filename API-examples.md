@@ -915,6 +915,51 @@ Image(
 ## update activity
 ### create a default sequence of screens
 In this example, the default sequence is a sequence of three screens in a list or array that excludes the second screen, which presumably is conditional on a response in the first screen.
+```javascript
+// In this example,:
+// - `activity_version_id` is a string Girder _id for an Activity Version Folder
+// - `ingredients` is an Array of strings, names of screens in sequence.
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var activity_version_meta = JSON.parse(this.responseText)["meta"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var screens = JSON.parse(this.responseText);
+        activity_version_meta.screens = [];
+        for (var i=0; i < ingredients.length; i++){
+          for (var j=0; j < screens.length; j++){
+            if(screens[j]["name"]==ingredients[i]){
+              activity_version_meta.screens.push({"@id": "item/" + screens[j]["_id"]});
+            }
+          }
+        }
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            console.log(this.responseText);
+          }
+        });
+        var data = new FormData();
+        data.append('metadata', JSON.stringify(activity_version_meta));
+        xhr.open("PUT", "http://" + window.host + "/api/v1/folder/" + activity_version_id);
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/item?folderId=" + activity_version_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/folder/" + activity_version_id);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 meta = girder_connection.get(
     "item/{}".format(activity_version_id)
@@ -946,6 +991,71 @@ girder_connection.put(
 )
 ```
 ### rename, move, and update metadata
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var activity_version = JSON.parse(this.responseText);
+    var activity_version_meta = activity_version["meta"];
+    var activity_id = activity_version["parentId"];
+    activity_version_meta["schema:name"]["@value"] = new_name; // update name in metadata
+    var im_in = false;
+    for (var i=0; i < activity_version_meta["oslc:modifiedBy"].length; i++) {
+      if (activity_version_meta["oslc:modifiedBy"][i]["@id"] == "user/"+my_id) {
+        im_in = true;
+      }
+    }
+    if (!im_in) {
+      activity_version_meta["oslc:modifiedBy"].push({"@id": "user/"+my_id}); // add self to list of modifying users if not already included
+    };
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        var activities_id = JSON.parse(this.responseText)["parentId"];
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var new_activity_id = JSON.parse(this.responseText)["_id"];
+            var xhr = new XMLHttpRequest();
+            xhr.withCredentials = true;
+            xhr.addEventListener("readystatechange", function () {
+              if (this.readyState === 4) {
+                console.log(this.responseText);
+              }
+            });
+            var data = new FormData();
+            data.append('metadata', JSON.stringify(activity_version_meta)); // update metadata
+            data.append('name', new_name + ' (' + now.substring(0,10) + ')'); // rename activity version
+            data.append('parentId', new_activity_id); // move to new parent folder
+            data.append('parentType', 'folder');
+            data.append('reuseExisting', true);
+            xhr.open("PUT", "http://" + window.host + "/api/v1/folder/" + activity_version_id);
+            xhr.setRequestHeader("Girder-Token", window.authToken);
+            xhr.send(data); 
+          }
+        });
+        var data = new FormData();
+        data.append('parentId', activities_id);
+        data.append('parentType', 'folder');
+        data.append('reuseExisting', true);
+        data.append('name', new_name);
+        xhr.open("POST", "http://" + window.host + "/api/v1/folder");
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(data);
+      }
+    });
+    xhr.open("GET", "http://" + window.host + "/api/v1/folder/"+activity_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/folder/" + activity_version_id);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 meta = girder_connection.get(
     "folder/{}".format(activity_version_id)
@@ -953,7 +1063,7 @@ meta = girder_connection.get(
 meta['schema:name']["@value"] = new_name # set new name in metadata
 meta['oslc:modifiedBy'] = [
     {
-        "@id": user_id 
+        "@id": "user/{}".format(user_id) 
     } for user_id in set(
         user["@id"] for user in meta['oslc:modifiedBy']
     )
@@ -970,7 +1080,8 @@ girder_connection.put(
                 date.today().strftime("%F")
             )
         ), # rename activity version
-        "folderId={}".format(
+        "parentType=folder",
+        "parentId={}".format(
             girder_connection.post(
                 "&".join([
                     "folder?parentId={}".format(
@@ -1132,7 +1243,6 @@ xhr.addEventListener("readystatechange", function () {
                     console.log(this.response);
                   }
                 });
-                var data = new FormData();
                 xhr.open("DELETE", "http://" + window.host + "/api/v1/folder/" + activity_id);
                 xhr.setRequestHeader("Girder-Token", window.authToken);
                 xhr.send(null);
@@ -1179,6 +1289,52 @@ girder_connection.delete(
 ```
 # CRUD screens in activity
 ## create screen
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.response);
+  }
+});
+var data = new FormData();
+data.append('folderId', activity_version_id);
+data.append('name', screen_name);
+data.append('reuseExisting', true);
+data.append('metadata', JSON.stringify({
+  '@context': {
+    "@base": "http://localhost:8080/api/v1/",
+    "devices": "http://www.w3id.org/abdn/irp/devices/",
+    "nidm": "http://nidm.nidash.org/specs/nidm-experiment.html#",
+    "oslc": "http://open-services.net/ns/core#",
+    "pav": "http://purl.org/pav/",
+    "pav:lastUpdatedOn": {
+      "@type": "xsd:dateTime"
+    },
+    "schema": "http://schema.org/",
+    "schema:description": {
+      "@type": "xsd:string"
+    },
+    "schema:name": {
+      "@type": "xsd:string"
+    },
+    "xsd": "http://www.w3.org/2001/XMLSchema"
+  },
+  "oslc:modifiedBy": [
+    {
+      "@id": "user/" + my_id
+    }
+  ],
+  "pav:lastUpdatedOn": now,
+  "schema:name": {
+    "@language": "en-US",
+    "@value": screen_name
+  }
+}));
+xhr.open("POST", "http://" + window.host + "/api/v1/item");
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(data);
+```
 ```python
 screen_id = girder_connection.post(
     "&".join([
@@ -1201,6 +1357,52 @@ screen_id = girder_connection.post(
 ### add conditional logic based on option values
 In this example, `screens_ids` is a list or array of Girder_id strings pointing to screens.
 After reading each option in the first screen, we add a `'next_screen'` entry (pointing to the second screen) to each option whose value is not `None`. For options with value `None`, the current `'next_screen'` entry is kept if one exists, otherwise the next screen in the default sequence follows the first question in `screens_ids`.
+```javascript
+// In this example:
+// - `screen` is a predefined object (Girder Screen Item)
+// - `option_value` is the value to send to the next screen
+// - `next_screen` is a string Girder _id for the next screen
+var xhr = new XMLHttpRequest();
+if (screen.meta.hasOwnProperty("options")) {
+  for (var j=0; j < screen.meta.options.length; j++) {
+    if (screen.meta.options[j].value == option_value){
+      screen.meta.options[j]["next_screen"] = {"@id":"item/"+next_screen};
+    }
+  }
+} else {
+  screen.meta.options = [
+    {
+      "option_text": {
+        "@language": "en-US",
+        "@value": "One"
+      },
+      "value": option_value,
+      "next_screen": {
+        "@id": "item/"+next_screen
+      }
+    },
+    {
+      "option_text": {
+        "@language": "en-US",
+        "@value": "None"
+      },
+      "value": 0
+    }
+  ];
+}
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    console.log(this.responseText);
+  }
+});
+var metadata=screen.meta;
+var data = new FormData();
+data.append('metadata', JSON.stringify(metadata));
+xhr.open("PUT", "http://" + window.host + "/api/v1/item/" + screen["_id"]);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(data);
+```
 ```python
 meta = girder_connection.get(
     "item/{}".format(screens_ids[0])
