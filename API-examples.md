@@ -1101,6 +1101,62 @@ girder_connection.put(
 )
 ```
 ### upload a File to an Activity
+```javascript
+function handleFileSelect(evt) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  var fileObject = evt.dataTransfer.files[0]; // FileList object item 0.
+  var activity_version_id = window.activity_version_id;
+  var xhr = new XMLHttpRequest();
+  xhr.withCredentials = true;
+  xhr.addEventListener("readystatechange", function () {
+    if (this.readyState === 4) {
+      var parentItem = JSON.parse(this.responseText)["_id"];
+      var reader = new FileReader();
+      reader.onloadend = function () {
+          
+        var xhr = new XMLHttpRequest();
+        xhr.withCredentials = true;
+        xhr.addEventListener("readystatechange", function () {
+          if (this.readyState === 4) {
+            var upload = JSON.parse(this.response);
+            console.log(upload);        
+          }
+        });
+        xhr.open("POST", "http://" + window.host + "/api/v1/file?name=" + fileObject.name + "&size=" + fileObject.size + "&mimeType=" + fileObject.type + "&parentType=item&parentId=" + parentItem);
+        xhr.setRequestHeader("Girder-Token", window.authToken);
+        xhr.send(fileObject);
+      }
+      reader.readAsBinaryString(fileObject);
+    }
+  });
+  var data = new FormData();
+  data.append('name', 'Images');
+  data.append('folderId', activity_version_id);
+  data.append('reuseExisting', true);
+  xhr.open("POST", "http://" + window.host + "/api/v1/item");
+  xhr.setRequestHeader("Girder-Token", window.authToken);
+  xhr.send(data);
+}
+
+
+function handleDragOver(evt) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  evt.dataTransfer.dropEffect = 'copy'; // Explicitly show this is a copy.
+}
+
+var dropZone = document.createElement('div');
+dropZone.appendChild(document.createTextNode('Drop file here'));
+var output = document.createElement('output');
+output.setAttribute('id', 'list');
+dropZone.append(output);
+dropZone.setAttribute('id', 'drop_zone');
+element.append(dropZone);
+// Setup the dnd listeners.
+dropZone.addEventListener('dragover', handleDragOver, false);
+dropZone.addEventListener('drop', handleFileSelect, false);
+```
 ```python
 from urllib.request import urlopen
 
