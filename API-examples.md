@@ -1437,6 +1437,28 @@ girder_connection.put(
 )
 ```
 ## delete screen
+```javascript
+var xhr = new XMLHttpRequest();
+xhr.withCredentials = true;
+xhr.addEventListener("readystatechange", function () {
+  if (this.readyState === 4) {
+    var screen_to_delete_id = JSON.parse(this.responseText)[0]["_id"];
+    var xhr = new XMLHttpRequest();
+    xhr.withCredentials = true;
+    xhr.addEventListener("readystatechange", function () {
+      if (this.readyState === 4) {
+        console.log(this.responseText);
+      }
+    });
+    xhr.open("DELETE", "http://" + window.host + "/api/v1/item/" + screen_to_delete_id);
+    xhr.setRequestHeader("Girder-Token", window.authToken);
+    xhr.send(null);
+  }
+});
+xhr.open("GET", "http://" + window.host + "/api/v1/item?folderId=" + activity_version_id + "&name=" + name_of_screen_to_delete);
+xhr.setRequestHeader("Girder-Token", window.authToken);
+xhr.send(null);
+```
 ```python
 girder_connection.delete(
     "item/{}".format(screen_id)
