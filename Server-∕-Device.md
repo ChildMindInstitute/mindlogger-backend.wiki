@@ -1,13 +1,13 @@
 <!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-	- [Passwords](#passwords)
-		- [Girder password](#girder-password)
-		- [Secondary password](#secondary-password)
-		- [On device](#on-device)
-			- [First use](#first-use)
-			- [Options](#options)
-			- [Subsequent uses](#subsequent-uses)
-			- [Alerts](#alerts)
+- [Passwords](#passwords)
+	- [Girder password](#girder-password)
+	- [Secondary password](#secondary-password)
+	- [On device](#on-device)
+		- [First use](#first-use)
+		- [Options](#options)
+		- [Subsequent uses](#subsequent-uses)
+		- [Alerts](#alerts)
 
 <!-- /TOC -->
 
