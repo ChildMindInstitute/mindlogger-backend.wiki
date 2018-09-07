@@ -1,3 +1,6 @@
+
+[[/images/Diagram1.png|Server/Device]]
+
 <!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Passwords](#passwords)
@@ -10,8 +13,6 @@
 		- [Alerts](#alerts)
 
 <!-- /TOC -->
-
-[[/images/Diagram1.png|Server/Device]]
 
 ## Passwords
 
