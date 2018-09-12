@@ -1,23 +1,24 @@
 # Editor
 
-- Can create Activities
-- Can create new Activity Versions by updating existing Activities
-- Sets all defaults, including scheduled notifications
+- Can create Activities in Volume.
+- Can create new Activity Versions by updating existing Activities.
+- Sets all defaults, including scheduled notifications.
 
 # Manager
 
-- Assigns roles
-- Assigns Activities to Users
-- Cannot modify notification schedules or edit Activities (unless has permission through another role)
+- Adds and deletes Editor, User, and Viewer roles to/from Volumes.
+- Cannot modify notification schedules or edit Activities (unless has permission through another role).
 
-# Organization
+# Owner
 
-- Authorizes inclusion of Volumes in an Organization
+- Role assigned to Volume creator when a new Volume is created.
+- Adds and deletes Managers and Owners to/from Volume.
+- Each Volume must have at least one Owner. No minimum numbers are required for any other roles.
 
 # User
 
-- Can use app, perform Activities
+- Can use app, perform Activities in Volume.
 
 # Viewer
 
-- Can view user responses, scores
+- Can view user responses, scores for assigned Users.
