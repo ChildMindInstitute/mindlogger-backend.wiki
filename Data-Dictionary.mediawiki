@@ -168,34 +168,6 @@ Maximum time a task is allowed to take. 0 = unlimited time.
 
 The type of activity.
 
-== Schedules ==
-
-Folders of sets of activities that can be assigned to Users, grouped by frequency of requested responses.
-
-=== [Folder] ===
-
-Each Folder in Schedules represents a frequency of responses, eg, "Daily".
-
-==== [Item] ====
-
-Each Item in a Schedules Folder represents a specific assignable sequence of Activities, eg, "Healthy Brain Network Weekly"
-
-===== meta.activities =====
-
-An array of objects, each representing an Activity
-
-====== @id ======
-
-String, "item/" concatenated with the Girder_id of the relevant Activity (eg, "item/5b3be9fcad970926e0bca0fb")
-
-====== name ======
-
-String, default Activity name to display when assigned to a User.
-
-===== meta.@context =====
-
-[https://json-ld.org/spec/ED/json-ld-syntax/20111016/#the-context JSON-LD context]. Latest common context in this repository at [https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/mongo/postgres_to_girder/context.json].
-
 == Screens ==
 
 Each Screen is one or more presentation elements always displayed together. The Screens Collection is organized into Folders named after the Activities to which the Screens belong.
