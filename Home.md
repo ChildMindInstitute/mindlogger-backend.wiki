@@ -2,6 +2,15 @@ Welcome to the Mindlogger app backend wiki!
 
 See [:books: README](https://github.com/ChildMindInstitute/mindlogger-app-backend/blob/girder/README.rst).
 
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Features](#features)
+	- [Planned features](#planned-features)
+- [Access Control](#access-control)
+	- [Users](#users)
+
+<!-- /TOC -->
+
 # Features
 - Access control
   - determined per User per Activity Set
