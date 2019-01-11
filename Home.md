@@ -26,3 +26,11 @@ See [:books: README](https://github.com/ChildMindInstitute/mindlogger-app-backen
 - Triggers from server/devices to activities
 - Test suite for interaction testing
 - Whitelabeling
+
+# Access Control
+
+## Users
+
+In the following diagram, each column is an access-controlled lane, so specific permissions are required to access data in each lane.
+
+[[images/User-access-control-diagram.png|User Access Control lanes]]
