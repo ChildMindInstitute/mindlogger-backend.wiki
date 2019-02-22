@@ -16,4 +16,4 @@ A new user is visible only to themselves, and, if created by a logged-in user, t
 ### User responses
 
 Under a User, the following hierarchy stores responses to activities:
-[[images/response_format.png|response hierarchy]](response_format.dia)
+[[[images/response_format.png|response hierarchy]]](response_format.dia)
