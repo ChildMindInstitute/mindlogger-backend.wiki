@@ -1,54 +1,25 @@
 # Editor
 
-- Can create Activities in Volume.
-- Can create new Activity Versions by updating existing Activities.
-- Sets all defaults, including scheduled notifications.
+- Can create content.
 
 # Manager
 
-- Adds and deletes Editor, User, and Viewer roles to/from Volumes.
-- Cannot modify notification schedules or edit Activities (unless has permission through another role).
+- Adds and deletes Editor, Manager, Coordinator, User, and Reviewer roles.
 
-# Owner
+# Coordinator
 
-- Role assigned to Volume creator when a new Volume is created.
-- Adds and deletes Managers and Owners to/from Volume.
-- Each Volume must have at least one Owner. No minimum numbers are required for any other roles.
+- Adds and deletes only Coordinator and User roles.
 
 # User
 
-- Can use app, perform Activities in Volume.
+- Can use app, perform activities in applet.
 
-# Viewer
+# Reviewer
 
-- Can view user responses, scores for assigned Users.
+- Can view user responses, scores for all users of applet.
 
 ---
 
-# v0.2
+[[[images/profiles.png|relationships between users and content]]](images/profiles.dia)
 
-[[[images/User-access-control-diagram-2.png|Mongo components: Users, Collections, and Groups]]](images/User-access-control-diagram-2.dia)
 Black crow's feet indicate legal numbers of such pairwise entity relationships ({0, 1, 0 or 1, 0 or many, 1 or many}). Blue unfilled arrows indicate editorial privileges. Red double arrows indicate cascading permissions and licenses.
-
-## Group-level roles
-
-### Editor
-
-- Can create Activities in Volume.
-- Can create new Activity Versions by updating existing Activities.
-- Sets all defaults, including scheduled notifications.
-
-### Manager
-
-- Adds and deletes Editor, User, and Viewer roles to/from Volumes.
-- Cannot modify notification schedules or edit Activities (unless has permission through another role).
-
-## User-level roles
-
-### User
-
-- Can use app, perform Activities in Volume.
-
-### Viewer
-
-- Can view user responses, scores for assigned Users.
