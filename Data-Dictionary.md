@@ -1,0 +1,1 @@
+See [:link::books: Data Structure](https://github.com/ChildMindInstitute/mindlogger-app-backend#data-structure), [:link::books: Reproschema](https://github.com/ReproNim/reproschema) and [:link::books: :sparkles: MindLogger schema](https://github.com/ChildMindInstitute/MindLogger-bug-reports/issues/37)
